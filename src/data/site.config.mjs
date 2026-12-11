@@ -1,6 +1,5 @@
 import alcomdConfig from "../../alcomd.config.json" with { type: "json" };
-import stableUpdaterManifest from "../../public/api/v1/updates/stable.json" with { type: "json" };
-import betaUpdaterManifest from "../../public/api/v1/updates/beta.json" with { type: "json" };
+import v3DownloadManifest from "./alcomd-v3.4.0-downloads.json" with { type: "json" };
 import {
     createDownloadCatalog,
     createStableDownloadCatalog,
@@ -17,8 +16,8 @@ const contributorsApiUrl = new URL(
 contributorsApiUrl.searchParams.set("per_page", "100");
 
 const publisherRepositoryOwner = alcomdConfig.repository.split("/")[0];
-const stableRelease = createStableDownloadCatalog(alcomdConfig, stableUpdaterManifest);
-const betaDownloads = createDownloadCatalog(alcomdConfig, betaUpdaterManifest, {
+const stableRelease = createStableDownloadCatalog(alcomdConfig, v3DownloadManifest);
+const betaDownloads = createDownloadCatalog(alcomdConfig, v3DownloadManifest, {
     allowEmpty: true,
     channel: "beta",
     unavailableOnContractMismatch: true,

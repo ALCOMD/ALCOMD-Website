@@ -37,8 +37,6 @@ npm run dev
 /
 ├── alcomd.config.json
 ├── public/
-│   ├── api/gui/                # v3.4.0 迁移入口
-│   ├── api/v1/updates/         # 3.4.0 后续 Bridge API
 │   └── assets/
 ├── scripts/
 │   └── generate-theme.mjs
@@ -61,9 +59,9 @@ MCP 主指南和工具参考不在网站仓库维护副本。`predev`、`prechec
 `src/generated/mcp/`，随后由 Astro 生成静态页面。本地也可运行
 `npm run sync:mcp-docs -- --source ../ALCOMD` 从相邻仓库生成内容。
 
-主题令牌由 `alcomd.config.json` 中的种子色生成。稳定版与测试版下载信息分别读取新标准 API 的 `public/api/v1/updates/stable.json` 和 `public/api/v1/updates/beta.json`。
+主题令牌由 `alcomd.config.json` 中的种子色生成。下载页在构建时读取 `src/data/alcomd-v3.4.0-downloads.json`，继续提供现有的 3.4.0 下载链接。
 
-`public/api/gui/tauri-updater.json` 是早于 3.4.0 的客户端使用的冻结迁移入口；旧域名的对应请求会永久重定向到规范域名的同一路径。`public/_redirects` 将旧 beta 路径内部代理到同一 Stable JSON，使所有旧频道只迁移到最终 v3 Bridge 版本 3.4.0。该 JSON 只能由 ALCOMD3 正式发布 workflow 在公开 Release 资产验证完成后更新。ALCOMD3 3.4.0 已将 `alcomd.cqmhv.com` 的版本化更新 API 编译进客户端，因此该旧主机的所有路径（包括 `/api/v1/updates/*`）必须持续永久重定向到规范域名，并保留原始路径与查询参数，直至不再有此版本的活跃客户端。
+v3 的应用内更新由归档仓库构建的独立 Cloudflare Pages 项目提供。早于 3.4.0 的版本访问 `alcomd3.cqmhv.com/api/gui/`，3.4.0 访问 `alcomd.cqmhv.com/api/v1/updates/`。
 
 ## 许可证
 
